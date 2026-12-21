@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>My Simple Project</title>
+	<style>
+		* { box-sizing: border-box; }
+		body {
+			margin: 0;
+			font-family: Arial, sans-serif;
+			color: #222;
+			background: #f4f4f4;
+		}
+		.navbar {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			padding: 16px 8%;
+			background: #111;
+		}
+		.navbar h1 { margin: 0; color: white; font-size: 24px; }
+		.nav-links {
+			display: flex;
+			gap: 22px;
+			margin: 0;
+			padding: 0;
+			list-style: none;
+		}
+		.nav-links a { color: white; text-decoration: none; }
+		.nav-links a:hover { color: #bbb; }
+		.intro { padding: 55px 20px 30px; text-align: center; }
+		.intro h2 { margin: 0 0 12px; font-size: 32px; }
+		.intro p, .project-card p { color: #666; line-height: 1.6; }
+		.projects {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+			gap: 20px;
+			max-width: 1000px;
+			margin: 0 auto;
+			padding: 20px;
+		}
+		.project-card {
+			padding: 24px;
+			background: white;
+			border-radius: 8px;
+			box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+		}
+		.project-card h3 { margin-top: 0; }
+		footer {
+			margin-top: 24px;
+			padding: 20px;
+			color: white;
+			background: #111;
+			text-align: center;
+		}
+		@media (max-width: 600px) {
+			.navbar { flex-direction: column; gap: 14px; }
+			.nav-links { flex-wrap: wrap; justify-content: center; gap: 14px; }
+		}
+	</style>
+</head>
+<body>
+	<header class="navbar">
+		<h1>My Project</h1>
+		<nav aria-label="Main navigation">
+			<ul class="nav-links">
+				<li><a href="#home">Home</a></li>
+				<li><a href="#contact">Contact</a></li>
+				<li><a href="#about">About</a></li>
+				<li><a href="#projects">Projects</a></li>
+				<li><a href="#services">Services</a></li>
+			</ul>
+		</nav>
+	</header>
+	<main>
+		<section class="intro" id="home">
+			<h2>Welcome to My Project</h2>
+			<p>A simple beginner-friendly page made with HTML and CSS.</p>
+		</section>
+		<section class="projects" id="projects" aria-label="Project examples">
+			<article class="project-card">
+				<h3>Project One</h3>
+				<p>This is a short description of a simple project.</p>
+			</article>
+			<article class="project-card" id="about">
+				<h3>About This Page</h3>
+				<p>This page uses a responsive card layout and a simple navigation bar.</p>
+			</article>
+			<article class="project-card" id="services">
+				<h3>What I Do</h3>
+				<p>I am learning to build clean and useful websites with code.</p>
+			</article>
+		</section>
+	</main>
+	<footer id="contact">
+		<p>Contact: hello@example.com</p>
+	</footer>
+</body>
+</html>
