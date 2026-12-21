@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ABES Engineering College - Temporary ID Card</title>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: #e5e7eb;
+      font-family: 'Inter', Arial, sans-serif;
+      padding: 20px;
+    }
+
+    /* Plastic Pouch Holder */
+    .pouch {
+      width: 560px;
+      background: rgba(255, 255, 255, 0.65);
+      border: 2px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 14px 16px 18px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15), inset 0 0 12px rgba(255, 255, 255, 0.8);
+    }
+
+    /* Punch Holes at Top */
+    .pouch-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 4px 55px 14px;
+    }
+
+    .hole-circle {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background-color: #e5e7eb;
+      border: 1.5px solid #94a3b8;
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    .hole-slot {
+      width: 72px;
+      height: 14px;
+      border-radius: 8px;
+      background-color: #e5e7eb;
+      border: 1.5px solid #94a3b8;
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Main ID Card */
+    .id-card {
+      background-color: #f8fafc;
+      border: 1px solid #94a3b8;
+      overflow: hidden;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Header Banner */
+    .card-header {
+      background-color: #1f2428;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      padding: 10px 16px;
+      position: relative;
+    }
+
+    .logo-box {
+      width: 54px;
+      height: 54px;
+      border: 1.5px solid #d97706;
+      border-radius: 6px;
+      background: #2b2118;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin-right: 14px;
+      flex-shrink: 0;
+    }
+
+    .logo-box span {
+      font-size: 11px;
+      font-weight: 700;
+      color: #fbbf24;
+      letter-spacing: 0.5px;
+    }
+
+    .logo-emblem {
+      width: 24px;
+      height: 24px;
+      background: radial-gradient(circle, #f59e0b 30%, #b45309 100%);
+      clip-path: polygon(50% 0%, 90% 25%, 90% 75%, 50% 100%, 10% 75%, 10% 25%);
+      margin-top: 2px;
+    }
+
+    .header-text {
+      flex-grow: 1;
+      text-align: center;
+    }
+
+    .header-text h1 {
+      font-size: 25px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      line-height: 1.15;
+    }
+
+    .college-code {
+      font-size: 11.5px;
+      color: #e2e8f0;
+      text-align: right;
+      margin-top: 2px;
+      padding-right: 12px;
+    }
+
+    /* Card Body */
+    .card-body {
+      padding: 6px 14px 12px;
+      position: relative;
+    }
+
+    .address-bar {
+      font-size: 9.5px;
+      color: #1e293b;
+      text-align: center;
+      line-height: 1.35;
+      margin-bottom: 6px;
+    }
+
+    .content-grid {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* Left Details Column */
+    .details-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-row {
+      display: flex;
+      align-items: baseline;
+      font-size: 13px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .field-row.session-row {
+      padding-left: 16px;
+      margin-bottom: 2px;
+    }
+
+    .field-label {
+      white-space: nowrap;
+      margin-right: 4px;
+    }
+
+    .field-value {
+      flex: 1;
+      border-bottom: 1.5px dotted #334155;
+      font-family: 'Caveat', cursive;
+      font-size: 21px;
+      font-weight: 700;
+      color: #1e3a8a;
+      padding-left: 6px;
+      line-height: 0.95;
+    }
+
+    .session-row .field-value {
+      flex: 0 0 110px;
+      border-bottom: 1.5px solid #1e3a8a;
+    }
+
+    /* Signatures & Footer */
+    .bottom-left {
+      margin-top: 14px;
+      position: relative;
+    }
+
+    .verifying-text {
+      font-size: 13px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .validity-note {
+      font-size: 10px;
+      color: #1e293b;
+      margin-top: 2px;
+    }
+
+    .blue-signature {
+      position: absolute;
+      right: 6px;
+      bottom: 8px;
+      font-family: 'Caveat', cursive;
+      font-size: 32px;
+      color: #1d4ed8;
+      transform: rotate(-8deg);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    /* Right Photo Column */
+    .photo-col {
+      width: 140px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .photo-frame {
+      width: 136px;
+      height: 172px;
+      background-color: #93c5fd;
+      border: 1px solid #cbd5e1;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Placeholder avatar if no image is supplied */
+    .photo-placeholder {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(180deg, #93c5fd 0%, #bfdbfe 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      color: #1e3a8a;
+      font-size: 11px;
+      text-align: center;
+      padding-bottom: 10px;
+    }
+
+    .auth-signatory {
+      margin-top: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #b91c1c;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="pouch">
+    <!-- Lanyard Punch Holes -->
+    <div class="pouch-top">
+      <div class="hole-circle"></div>
+      <div class="hole-slot"></div>
+      <div class="hole-circle"></div>
+    </div>
+
+    <!-- Main ID Card -->
+    <div class="id-card">
+      <!-- Header -->
+      <div class="card-header">
+        <div class="logo-box">
+          <span>ABES</span>
+          <div class="logo-emblem"></div>
+        </div>
+        <div class="header-text">
+          <h1>ABES Engineering College</h1>
+          <div class="college-code">(College Code - 032)</div>
+        </div>
+      </div>
+
+      <!-- Body -->
+      <div class="card-body">
+        <div class="address-bar">
+          19th KM Stone, NH-24, Ghaziabad-201009, UP<br />
+          Ph.: 0120-7135111, 2739222, Fax: 0120-7129115, Email: info@abes.ac.in
+        </div>
+
+        <div class="content-grid">
+          <!-- Left Form Fields -->
+          <div class="details-col">
+            <div class="field-row session-row">
+              <span class="field-label">Session</span>
+              <span class="field-value">YYYY-YY</span>
+            </div>
+
+            <div class="field-row">
+              <span class="field-label">Admission Number</span>
+              <span class="field-value">XXXXXX</span>
+            </div>
+
+            <div class="field-row">
+              <span class="field-label">Name</span>
+              <span class="field-value">Student Name</span>
+            </div>
+
+            <div class="field-row">
+              <span class="field-label">Father’s Name</span>
+              <span class="field-value">Parent/Guardian Name</span>
+            </div>
+
+            <div class="field-row">
+              <span class="field-label">Course</span>
+              <span class="field-value">Course Name</span>
+            </div>
+
+            <div class="field-row">
+              <span class="field-label">Day Scholar/Hostelier</span>
+              <span class="field-value">Student Status</span>
+            </div>
+
+            <div class="field-row">
+              <span class="field-label">Issuing Date *</span>
+              <span class="field-value">DD/MM/YY</span>
+            </div>
+
+            <div class="bottom-left">
+              <div class="blue-signature">Signatory</div>
+              <div class="verifying-text">Sign. of Verifying Authority</div>
+              <div class="validity-note">*Valid for max. 3 months from date of issuing</div>
+            </div>
+          </div>
+
+          <!-- Right Photo Section -->
+          <div class="photo-col">
+            <div class="photo-frame">
+              <!-- Replace the src below with the student's actual photo path -->
+              <img src="photo.jpg" alt="Student Photo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <div class="photo-placeholder" style="display: none;">
+                <span>[Student Photo]</span>
+              </div>
+            </div>
+            <div class="auth-signatory">Authorised Signatory</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
